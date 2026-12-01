@@ -24,7 +24,7 @@ resource "aws_acm_certificate_validation" "regional" {
 # region. Covers the CDN's own hostname.
 resource "aws_acm_certificate" "us_east_1" {
   provider          = aws.us_east_1
-  domain_name       = "static.${var.domain_name}"
+  domain_name       = "${var.cdn_subdomain}.${var.domain_name}"
   validation_method = "DNS"
 
   lifecycle {
@@ -41,10 +41,10 @@ resource "aws_acm_certificate_validation" "us_east_1" {
   validation_record_fqdns = [tolist(aws_acm_certificate.us_east_1.domain_validation_options)[0].resource_record_name]
 }
 
-# app.* for pbl-web's CloudFront distribution (web.tf); its own certificate so adding it never re-issues static.*.
+# web_subdomain.* for pbl-web's CloudFront distribution (web.tf); its own certificate so adding it never re-issues the cdn one.
 resource "aws_acm_certificate" "web" {
   provider          = aws.us_east_1
-  domain_name       = "app.${var.domain_name}"
+  domain_name       = "${var.web_subdomain}.${var.domain_name}"
   validation_method = "DNS"
 
   lifecycle {

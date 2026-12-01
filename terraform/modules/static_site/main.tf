@@ -44,7 +44,7 @@ resource "aws_cloudfront_origin_access_control" "this" {
 }
 
 resource "aws_cloudfront_distribution" "this" {
-  aliases             = var.custom_domain_enabled ? [var.domain_name] : []
+  aliases             = [var.domain_name]
   enabled             = true
   is_ipv6_enabled     = true
   http_version        = "http2and3"
@@ -86,10 +86,9 @@ resource "aws_cloudfront_distribution" "this" {
   }
 
   viewer_certificate {
-    acm_certificate_arn            = var.custom_domain_enabled ? var.certificate_arn : null
-    cloudfront_default_certificate = var.custom_domain_enabled ? null : true
-    ssl_support_method             = var.custom_domain_enabled ? "sni-only" : null
-    minimum_protocol_version       = var.custom_domain_enabled ? "TLSv1.2_2021" : null
+    acm_certificate_arn      = var.certificate_arn
+    ssl_support_method       = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
   }
 }
 

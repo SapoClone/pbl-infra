@@ -10,7 +10,7 @@ data "aws_cloudfront_cache_policy" "managed_caching_optimized" {
 }
 
 resource "aws_cloudfront_distribution" "images" {
-  aliases         = var.cdn_custom_domains ? ["static.${var.domain_name}"] : []
+  aliases         = ["${var.cdn_subdomain}.${var.domain_name}"]
   enabled         = true
   is_ipv6_enabled = true
   http_version    = "http2and3"
@@ -38,10 +38,9 @@ resource "aws_cloudfront_distribution" "images" {
   }
 
   viewer_certificate {
-    acm_certificate_arn            = var.cdn_custom_domains ? aws_acm_certificate_validation.us_east_1.certificate_arn : null
-    cloudfront_default_certificate = var.cdn_custom_domains ? null : true
-    ssl_support_method             = var.cdn_custom_domains ? "sni-only" : null
-    minimum_protocol_version       = var.cdn_custom_domains ? "TLSv1.2_2021" : null
+    acm_certificate_arn      = aws_acm_certificate_validation.us_east_1.certificate_arn
+    ssl_support_method       = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
   }
 }
 

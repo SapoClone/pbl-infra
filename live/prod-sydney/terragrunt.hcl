@@ -16,11 +16,12 @@ terraform {
 }
 
 inputs = {
+  # The previous AWS account still holds the CloudFront aliases static.* and app.* (409 CNAMEAlreadyExists), so the
+  # new one serves the CDN and the web app under other labels. api.* is an ALB and moves as it is.
+  cdn_subdomain = "cdn"
+  web_subdomain = "web"
+
   github_owner        = "SapoClone"
   domain_name         = "sapo.makeasy.id.vn"
   lazada_callback_url = "https://api.sapo.makeasy.id.vn/api/v1/integrations/lazada/callback"
-
-  # static.* and app.* are still held by distributions of the previous AWS account (409 CNAMEAlreadyExists): until AWS
-  # Support releases those aliases the distributions have no custom domain. Then delete this line and apply.
-  cdn_custom_domains = false
 }

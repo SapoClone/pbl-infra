@@ -156,7 +156,7 @@ variable "lazada_callback_url" {
 }
 
 variable "lazada_frontend_redirect_url" {
-  description = "Frontend URL to redirect seller browser after Lazada OAuth callback completes. Defaults to https://app.<domain_name>/settings/integrations when empty."
+  description = "Frontend URL to redirect seller browser after Lazada OAuth callback completes. Defaults to https://<web_subdomain>.<domain_name>/settings/integrations when empty."
   type        = string
   default     = ""
 }
@@ -244,8 +244,14 @@ variable "root_domain" {
   default     = "makeasy.id.vn"
 }
 
-variable "cdn_custom_domains" {
-  description = "Attach static.<domain> and app.<domain> to the CloudFront distributions (with their ACM certificates). Set false while another AWS account still holds those aliases (CloudFront answers 409 CNAMEAlreadyExists): the distributions are then reachable on their *.cloudfront.net names only."
-  type        = bool
-  default     = true
+variable "cdn_subdomain" {
+  description = "Host label of the image CDN under domain_name (static.<domain> by default). The new AWS account uses cdn: CloudFront refuses an alias another account still holds."
+  type        = string
+  default     = "static"
+}
+
+variable "web_subdomain" {
+  description = "Host label of pbl-web under domain_name (app.<domain> by default). The new AWS account uses web, for the same reason as cdn_subdomain."
+  type        = string
+  default     = "app"
 }

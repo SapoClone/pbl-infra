@@ -98,8 +98,8 @@ account go with the destroy, so the GitHub variables must already point at the n
   S3 sync do not apply; the images are rebuilt from git by the deploy workflows, and the mail Lambda's `bootstrap` image
   is built from pbl-mail-service (`docker buildx build --target production --platform linux/amd64 --provenance=false
   --sbom=false --push -t <ecr>/pbl-mail-service:bootstrap .`). User-uploaded images in the old bucket are gone.
-- CloudFront answers `409 CNAMEAlreadyExists` for `static.*` and `app.*` while distributions of the old account still hold
-  those aliases. `live/prod-sydney` therefore sets `cdn_custom_domains = false` (distributions on their `*.cloudfront.net`
-  names). Open an AWS Support case (account and billing, free) asking to release the aliases `static.sapo.makeasy.id.vn` and
-  `app.sapo.makeasy.id.vn` held by account 232812966479, mention the ACM certificates issued for them in 799732569531;
-  then delete that input, apply, and point the two CNAMEs at the new distributions.
+- CloudFront answers `409 CNAMEAlreadyExists` for `static.*` and `app.*` while distributions of the old account hold those
+  aliases (an ALB, so `api.*`, is not affected). `live/prod-sydney` therefore serves the CDN and the web app under other
+  labels: `cdn_subdomain = "cdn"` and `web_subdomain = "web"` (`cdn.sapo.makeasy.id.vn`, `web.sapo.makeasy.id.vn`). Those
+  need their own ACM certificates and validation CNAMEs; `api.*` is unchanged, so are pbl-web's `VITE_API_URL` and the
+  Lazada callback. `GATEWAY_CORS_ORIGINS` (pbl-api variable) must become `https://web.sapo.makeasy.id.vn`.

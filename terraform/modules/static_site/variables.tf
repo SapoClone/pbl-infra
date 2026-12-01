@@ -12,9 +12,3 @@ variable "certificate_arn" {
   description = "Validated us-east-1 ACM certificate covering domain_name (CloudFront only takes us-east-1 certificates)."
   type        = string
 }
-
-variable "custom_domain_enabled" {
-  description = "Attach domain_name (and its certificate) to the distribution. False: only the *.cloudfront.net name works."
-  type        = bool
-  default     = true
-}
