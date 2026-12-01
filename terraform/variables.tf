@@ -243,3 +243,9 @@ variable "root_domain" {
   type        = string
   default     = "makeasy.id.vn"
 }
+
+variable "cdn_custom_domains" {
+  description = "Attach static.<domain> and app.<domain> to the CloudFront distributions (with their ACM certificates). Set false while another AWS account still holds those aliases (CloudFront answers 409 CNAMEAlreadyExists): the distributions are then reachable on their *.cloudfront.net names only."
+  type        = bool
+  default     = true
+}
