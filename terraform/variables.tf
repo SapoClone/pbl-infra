@@ -149,6 +149,12 @@ variable "lazada_auth_api_base_url" {
   default     = "https://auth.lazada.com/rest"
 }
 
+variable "woocommerce_webhook_base_url" {
+  description = "Public base WooCommerce posts order webhooks to (gateway, no trailing slash). Defaults to https://api.<domain_name>/integration when empty."
+  type        = string
+  default     = ""
+}
+
 variable "lazada_callback_url" {
   description = "Public HTTPS Lazada OAuth callback URL routed through KrakenD. Defaults to https://api.<domain_name>/api/v1/integrations/lazada/callback when empty."
   type        = string
