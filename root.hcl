@@ -2,8 +2,10 @@
 # for its backend + provider setup, so both are defined exactly once no
 # matter how many environments (currently just prod) end up under live/.
 
+# The region comes from the environment's own env.hcl (live/<env>/env.hcl): prod is the original account in
+# ap-southeast-1, prod-sydney is the new account, where an organization policy only allows ap-southeast-2.
 locals {
-  aws_region = "ap-southeast-1"
+  aws_region = read_terragrunt_config("${get_terragrunt_dir()}/env.hcl").locals.aws_region
 }
 
 # S3 backend, with the bucket and DynamoDB lock table created

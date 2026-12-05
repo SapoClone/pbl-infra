@@ -162,7 +162,7 @@ variable "lazada_callback_url" {
 }
 
 variable "lazada_frontend_redirect_url" {
-  description = "Frontend URL to redirect seller browser after Lazada OAuth callback completes. Defaults to https://app.<domain_name>/settings/integrations when empty."
+  description = "Frontend URL to redirect seller browser after Lazada OAuth callback completes. Defaults to https://<web_subdomain>.<domain_name>/settings/integrations when empty."
   type        = string
   default     = ""
 }
@@ -248,4 +248,16 @@ variable "root_domain" {
   description = "The zone iNet actually hosts. Used to compute each *_cname output's \"Host\" field relative to it (e.g. \"api.sapo\" instead of the full \"api.sapo.makeasy.id.vn\"), since that's the form iNet's Add Record form expects."
   type        = string
   default     = "makeasy.id.vn"
+}
+
+variable "cdn_subdomain" {
+  description = "Host label of the image CDN under domain_name (static.<domain> by default). The new AWS account uses cdn: CloudFront refuses an alias another account still holds."
+  type        = string
+  default     = "static"
+}
+
+variable "web_subdomain" {
+  description = "Host label of pbl-web under domain_name (app.<domain> by default). The new AWS account uses web, for the same reason as cdn_subdomain."
+  type        = string
+  default     = "app"
 }
