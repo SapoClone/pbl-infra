@@ -76,6 +76,7 @@ locals {
     integration = {
       SALES_SERVICE_URL            = "http://sales:${local.service_port}"
       LAZADA_LIVE_ENABLED          = var.lazada_live_enabled ? "true" : "false"
+      WOOCOMMERCE_WEBHOOK_BASE_URL = var.woocommerce_webhook_base_url != "" ? var.woocommerce_webhook_base_url : "https://api.${var.domain_name}/integration"
       LAZADA_APP_KEY               = var.lazada_app_key
       LAZADA_REGION                = var.lazada_region
       LAZADA_API_BASE_URL          = var.lazada_api_base_url
