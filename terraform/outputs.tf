@@ -17,7 +17,7 @@ output "github_actions_variables" {
     AWS_GATEWAY_ECR_REPOSITORY    = ${module.gateway_ecr.name}
     AWS_ECS_CLUSTER               = ${module.cluster.cluster_name}
     GATEWAY_JWKS_URL              = ${local.jwks_url}
-    GATEWAY_CORS_ORIGINS          = https://app.${var.domain_name}
+    GATEWAY_CORS_ORIGINS          = https://${var.web_subdomain}.${var.domain_name}
   EOT
 }
 
@@ -70,7 +70,7 @@ output "image_bucket_name" {
 }
 
 output "image_cdn_url" {
-  value = "https://static.${var.domain_name}"
+  value = "https://${var.cdn_subdomain}.${var.domain_name}"
 }
 
 output "acm_regional_validation_cname" {
@@ -83,7 +83,7 @@ output "acm_regional_validation_cname" {
 }
 
 output "acm_us_east_1_validation_cname" {
-  description = "Add this as a CNAME record at iNet before the us-east-1 ACM cert (static.*, for CloudFront) can validate. Print with: terragrunt output -raw acm_us_east_1_validation_cname"
+  description = "Add this as a CNAME record at iNet before the us-east-1 ACM cert (cdn_subdomain, for CloudFront) can validate. Print with: terragrunt output -raw acm_us_east_1_validation_cname"
   value       = <<-EOT
     Type:  CNAME
     Host:  ${trimsuffix(tolist(aws_acm_certificate.us_east_1.domain_validation_options)[0].resource_record_name, ".${var.root_domain}.")}
@@ -101,16 +101,16 @@ output "pbl_api_cname" {
 }
 
 output "image_cdn_cname" {
-  description = "Add this as a CNAME record at iNet to make static.sapo.makeasy.id.vn reach the image CDN. Print with: terragrunt output -raw image_cdn_cname"
+  description = "Add this as a CNAME record at iNet to make the image CDN (cdn_subdomain) reach CloudFront. Print with: terragrunt output -raw image_cdn_cname"
   value       = <<-EOT
     Type:  CNAME
-    Host:  ${trimsuffix("static.${var.domain_name}", ".${var.root_domain}")}
+    Host:  ${trimsuffix("${var.cdn_subdomain}.${var.domain_name}", ".${var.root_domain}")}
     Value: ${aws_cloudfront_distribution.images.domain_name}
   EOT
 }
 
 output "web_url" {
-  value = "https://app.${var.domain_name}"
+  value = "https://${var.web_subdomain}.${var.domain_name}"
 }
 
 output "pbl_web_github_actions_variables" {
@@ -137,7 +137,7 @@ output "web_cname" {
   description = "Add this as a CNAME record at iNet to make app.sapo.makeasy.id.vn reach pbl-web. Print with: terragrunt output -raw web_cname"
   value       = <<-EOT
     Type:  CNAME
-    Host:  ${trimsuffix("app.${var.domain_name}", ".${var.root_domain}")}
+    Host:  ${trimsuffix("${var.web_subdomain}.${var.domain_name}", ".${var.root_domain}")}
     Value: ${module.web.distribution_domain_name}
   EOT
 }

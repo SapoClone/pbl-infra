@@ -10,7 +10,7 @@ data "aws_cloudfront_cache_policy" "managed_caching_optimized" {
 }
 
 resource "aws_cloudfront_distribution" "images" {
-  aliases         = ["static.${var.domain_name}"]
+  aliases         = ["${var.cdn_subdomain}.${var.domain_name}"]
   enabled         = true
   is_ipv6_enabled = true
   http_version    = "http2and3"

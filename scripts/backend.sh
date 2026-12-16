@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Stops the backend's ECS services (desired count 0) to save cost, starts them again, or shows them. Nothing else is
 # touched: the ALB, DNS, secrets, queues and images stay. See PAUSE-AND-RESUME.md.
-# Uses the aws CLI's credentials (AWS_PROFILE=pbl-prod). Subcommands: stop | start | status.
+# Uses the aws CLI's credentials (AWS_PROFILE=pbl-prod for the original account, pbl-production for the Sydney one;
+# AWS_REGION to match: ap-southeast-1 or ap-southeast-2). Subcommands: stop | start | status.
 set -euo pipefail
 export AWS_REGION="${AWS_REGION:-ap-southeast-1}"
 CLUSTER="${CLUSTER:-pbl}"

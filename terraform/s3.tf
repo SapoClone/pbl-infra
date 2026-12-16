@@ -39,7 +39,7 @@ resource "aws_s3_bucket_cors_configuration" "images" {
   bucket = aws_s3_bucket.images.id
 
   cors_rule {
-    allowed_origins = ["https://app.${var.domain_name}"]
+    allowed_origins = ["https://${var.web_subdomain}.${var.domain_name}"]
     allowed_methods = ["PUT", "GET", "HEAD"]
     allowed_headers = ["Content-Type", "Content-Length", "x-amz-*"]
     expose_headers  = ["ETag"]

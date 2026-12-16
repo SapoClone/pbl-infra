@@ -11,10 +11,10 @@ locals {
     catalog     = { cpu = 256, memory = 512 }
     customer    = { cpu = 256, memory = 512 }
     inventory   = { cpu = 256, memory = 512 }
-    sales       = { cpu = 512, memory = 1024 }
+    sales       = { cpu = 256, memory = 512 }
     finance     = { cpu = 256, memory = 512 }
     integration = { cpu = 256, memory = 512 }
-    insight     = { cpu = 512, memory = 1024 }
+    insight     = { cpu = 256, memory = 512 }
   }
 
   service_port = 3000
@@ -60,8 +60,8 @@ locals {
     SQS_QUEUE_URL                       = module.email_verification_queue.url
     AWS_S3_BUCKET                       = aws_s3_bucket.images.id
     AWS_S3_REGION                       = var.aws_region
-    CDN_URL                             = "https://static.${var.domain_name}"
-    WEB_APP_URL                         = "https://app.${var.domain_name}"
+    CDN_URL                             = "https://${var.cdn_subdomain}.${var.domain_name}"
+    WEB_APP_URL                         = "https://${var.web_subdomain}.${var.domain_name}"
     AUTH_JWT_TOKEN_EXPIRES_IN           = "15m" # SRS FR-M02-03; pbl-web refreshes on 401
     AUTH_REFRESH_TOKEN_EXPIRES_IN       = "7d"
     AUTH_FORGOT_TOKEN_EXPIRES_IN        = "7d"
@@ -84,7 +84,7 @@ locals {
       LAZADA_AUTH_API_BASE_URL     = var.lazada_auth_api_base_url
       LAZADA_AUTH_TOKEN_URL        = var.lazada_auth_api_base_url
       LAZADA_CALLBACK_URL          = var.lazada_callback_url != "" ? var.lazada_callback_url : "https://api.${var.domain_name}/api/v1/integrations/lazada/callback"
-      LAZADA_FRONTEND_REDIRECT_URL = var.lazada_frontend_redirect_url != "" ? var.lazada_frontend_redirect_url : "https://app.${var.domain_name}/settings/integrations"
+      LAZADA_FRONTEND_REDIRECT_URL = var.lazada_frontend_redirect_url != "" ? var.lazada_frontend_redirect_url : "https://${var.web_subdomain}.${var.domain_name}/settings/integrations"
     }
     # platform asks these services whether a branch can be deactivated or deleted (pbl-api docs/guides/branch-guard.md);
     # the call carries INTERNAL_S2S_TOKEN, which every task already has
@@ -99,7 +99,7 @@ locals {
       UPLOADS_DRIVER          = "s3"
       AWS_S3_BUCKET           = aws_s3_bucket.images.id
       AWS_S3_REGION           = var.aws_region
-      UPLOADS_PUBLIC_BASE_URL = "https://static.${var.domain_name}"
+      UPLOADS_PUBLIC_BASE_URL = "https://${var.cdn_subdomain}.${var.domain_name}"
     }
   }
 

@@ -17,6 +17,9 @@ pbl-infra/
         └── secrets.tfvars.example      # copy to secrets.tfvars (gitignored) and fill in
 ```
 
+Each environment sets its own region in `live/<env>/env.hcl`. `live/prod` is the original account (ap-southeast-1);
+`live/prod-sydney` is the new one: [MIGRATE-AWS-ACCOUNT.md](MIGRATE-AWS-ACCOUNT.md).
+
 Adding another environment later (e.g. `live/staging/`) means copying
 `live/prod/` and adjusting inputs — the backend and provider config stay
 defined exactly once, in the root `root.hcl`.

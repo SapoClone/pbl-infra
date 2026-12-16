@@ -36,6 +36,7 @@ REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 SELECT 'CREATE ROLE pbl_platform LOGIN' WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pbl_platform') \gexec
 ALTER ROLE pbl_platform LOGIN PASSWORD :'platform_pw';
 GRANT USAGE, CREATE ON SCHEMA public TO pbl_platform;
+GRANT pbl_platform TO CURRENT_USER WITH INHERIT FALSE, SET TRUE;
 
 -- catalog
 SELECT 'CREATE ROLE pbl_catalog LOGIN' WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'pbl_catalog') \gexec
