@@ -134,6 +134,12 @@ resource "aws_ecs_service" "this" {
         port_name      = "http"
         discovery_name = var.name
 
+        # The default is 15 s, and a marketplace order (stock hold and commit against the distant Neon
+        # database) can take that long: the caller would see a 504 for work that then succeeds.
+        timeout {
+          per_request_timeout_seconds = 30
+        }
+
         client_alias {
           port     = var.container_port
           dns_name = var.name
