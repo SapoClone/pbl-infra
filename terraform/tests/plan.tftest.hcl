@@ -90,6 +90,38 @@ run "plan_everything" {
   }
 }
 
+run "the_openai_key_is_optional" {
+  command = plan
+
+  providers = {
+    aws           = aws
+    aws.us_east_1 = aws.us_east_1
+  }
+
+  assert {
+    condition     = length(aws_ssm_parameter.openai_api_key) == 0 && !contains(keys(local.service_secrets["insight"]), "OPENAI_API_KEY")
+    error_message = "without a key insight must not reference one"
+  }
+}
+
+run "only_insight_gets_the_openai_key" {
+  command = plan
+
+  providers = {
+    aws           = aws
+    aws.us_east_1 = aws.us_east_1
+  }
+
+  variables {
+    openai_api_key = "k"
+  }
+
+  assert {
+    condition     = [for name, secrets in local.service_secrets : name if contains(keys(secrets), "OPENAI_API_KEY")] == ["insight"]
+    error_message = "only insight gets the key"
+  }
+}
+
 run "bad_database_passwords_are_rejected" {
   command = plan
 
