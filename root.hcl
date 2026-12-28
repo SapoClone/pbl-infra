@@ -24,7 +24,8 @@ remote_state {
 
   config = {
     bucket         = "pbl-infra-tfstate-${get_aws_account_id()}"
-    key            = "${path_relative_to_include()}/terraform.tfstate"
+    # on Windows the path has backslashes, which would be another, empty state
+    key            = "${replace(path_relative_to_include(), "\\", "/")}/terraform.tfstate"
     region         = local.aws_region
     encrypt        = true
     dynamodb_table = "pbl-infra-tf-locks"
