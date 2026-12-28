@@ -5,6 +5,7 @@
 #          /pbl/<service>/DATABASE_PASSWORD  one Postgres role per service
 #          /pbl/platform/<NAME>              token-signing key and platform-only secrets
 #          /pbl/integration/<NAME>           marketplace credential encryption key
+#          /pbl/insight/OPENAI_API_KEY       AI assistant, only when openai_api_key is set
 #
 # pbl-mail-service's secrets are plain Lambda environment values in lambda.tf.
 
@@ -66,4 +67,12 @@ resource "aws_ssm_parameter" "integration_lazada" {
   name  = "/pbl/integration/${each.key}"
   type  = "SecureString"
   value = local.integration_lazada_secrets[each.key]
+}
+
+resource "aws_ssm_parameter" "openai_api_key" {
+  count = nonsensitive(var.openai_api_key != "") ? 1 : 0
+
+  name  = "/pbl/insight/OPENAI_API_KEY"
+  type  = "SecureString"
+  value = var.openai_api_key
 }

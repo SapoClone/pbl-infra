@@ -118,6 +118,13 @@ variable "lazada_app_secret" {
   default     = "placeholder-lazada-app-secret-not-yet-configured"
 }
 
+variable "openai_api_key" {
+  description = "OpenAI API key of the AI assistant (insight). Empty: no parameter is created and the assistant answers 503."
+  type        = string
+  sensitive   = true
+  default     = ""
+}
+
 variable "lazada_oauth_state_secret" {
   description = "Secret key used to sign and verify Lazada OAuth state tokens (HMAC-SHA256). Generate: openssl rand -hex 32"
   type        = string

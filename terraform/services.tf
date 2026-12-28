@@ -129,6 +129,7 @@ locals {
       },
       name == "platform" ? local.platform_secret_arns : {},
       name == "integration" ? local.integration_secret_arns : {},
+      name == "insight" ? { for parameter in aws_ssm_parameter.openai_api_key : "OPENAI_API_KEY" => parameter.arn } : {},
     )
   }
 }
